@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Kỉ yếu Hà nèeeee</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="transition-overlay" id="transitionOverlay"></div>
+
+    <main class="tv">
+        <div class="ant"><i></i><i></i></div>
+
+        <div class="cab">
+            <div class="bezel">
+                <div class="screen" id="screen">
+                    <canvas id="noise" width="240" height="180"></canvas>
+                    <div class="ui" id="ui" aria-live="polite"></div>
+                    <div class="fx"></div>
+                </div>
+            </div>
+
+            <div class="side">
+                <button class="knob" id="power" aria-label="Bật hoặc tắt tivi"></button>
+                <button class="knob" id="vol">Tắt tiếng</button>
+                <div class="speaker"></div>
+            </div>
+        </div>
+
+        <p class="hint">Vặn núm trên cùng để bật tivi. Núm dưới để tắt tiếng.</p>
+    </main>
+
+
+    <div class="new-scene" id="newScene">
+        <canvas id="fireworksCanvas"></canvas>
+
+        <div class="scene-background"></div>
+        <div class="light-effect"></div>
+
+        <!-- Các ảnh tròn bay lên -->
+        <div class="floating-photos" id="floatingPhotos"></div>
+
+        <!-- Thiệp chính -->
+        <div class="letter">
+            <img src="./thiep.png" alt="Thiệp mời kỷ yếu">
+        </div>
+
+        <!-- Thời gian và đếm ngược nằm dưới thiệp -->
+        <div class="time-section">
+            <div class="current-time">
+                <span id="currentClock"></span>
+                <span id="currentDate"></span>
+            </div>
+
+            <div class="countdown">
+                <p class="time-label">KỈ YẾU NGŨ NGỌC HÀAAA</p>
+
+                <div class="countdown-time" id="countdown">
+                    <div class="time-item">
+                        <span id="days">00</span>
+                        <small>NGÀY</small>
+                    </div>
+                    <div class="time-item">
+                        <span id="hours">00</span>
+                        <small>GIỜ</small>
+                    </div>
+                    <div class="time-item">
+                        <span id="minutes">00</span>
+                        <small>PHÚT</small>
+                    </div>
+                    <div class="time-item">
+                        <span id="seconds">00</span>
+                        <small>GIÂY</small>
+                    </div>
+                </div>
+
+                <p class="countdown-date">09:30 | 02.01.2027</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Nhạc riêng cho thiệp -->
+    <audio id="letterMusic" src="./nhac-thiep.mp3" loop></audio>
+    <script src="script.js"></script>
+</body>
+
+</html>

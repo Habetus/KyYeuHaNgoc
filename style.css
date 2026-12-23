@@ -1,0 +1,1001 @@
+/* =========================================
+   1. CÀI ĐẶT CHUNG
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    display: block;
+    padding: 0;
+    background: #050706;
+    font-family: 'VT323', monospace;
+}
+
+/* =========================================
+   2. GIAO DIỆN TIVI
+========================================= */
+
+.tv {
+    width: min(760px, 100%);
+    transition: opacity 1.2s ease;
+}
+
+.tv.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ant {
+    height: 70px;
+    position: relative;
+}
+
+.ant i {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 85px;
+    background: linear-gradient(90deg, #777, #eee, #666);
+    transform-origin: bottom;
+    transform: rotate(-42deg);
+}
+
+.ant i+i {
+    transform: rotate(36deg);
+}
+
+.cab {
+    display: flex;
+    gap: 3%;
+    padding: 4%;
+    border-radius: 28px;
+
+    background:
+        repeating-linear-gradient(177deg,
+            #0000 0 5px,
+            #0003 6px 8px,
+            #ffffff0a 9px 13px),
+        linear-gradient(#8a5128, #4a2510);
+
+    box-shadow:
+        inset 0 2px 2px #fff6,
+        inset 0 -6px 12px #0009,
+        0 30px 50px #000a;
+}
+
+.bezel {
+    flex: 1;
+    padding: 3%;
+    border-radius: 22px;
+
+    background: linear-gradient(145deg,
+            #111,
+            #555 50%,
+            #1a1a1a);
+}
+
+/* =========================================
+   3. MÀN HÌNH TIVI
+========================================= */
+
+.screen {
+    position: fixed;
+    inset: 0;
+
+    aspect-ratio: auto;
+    border-radius: 0;
+    cursor: pointer;
+
+    background-color: #000 !important;
+    background-image: none !important;
+
+    transition: opacity .85s ease;
+}
+
+.screen.on {
+    cursor: auto;
+
+    background-image: var(--tv-background) !important;
+    background-size: cover;
+    background-position: center;
+
+    animation: screenBoot 2.5s ease forwards;
+}
+
+.screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes screenBoot {
+    from {
+        filter: brightness(0);
+    }
+
+    to {
+        filter: brightness(1);
+    }
+}
+
+/* =========================================
+   4. CANVAS, CHỮ VÀ HIỆU ỨNG NHIỄU
+========================================= */
+
+canvas,
+.ui,
+.fx {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    image-rendering: pixelated;
+    opacity: 0;
+}
+
+.on canvas {
+    opacity: 1;
+    animation: boot .5s ease-out;
+}
+
+.screen.result canvas {
+    opacity: 0 !important;
+    transition: opacity .3s ease;
+}
+
+.dim canvas {
+    opacity: .14;
+}
+
+@keyframes boot {
+    0% {
+        transform: scaleY(.005);
+        filter: brightness(6);
+    }
+
+    60% {
+        transform: scaleY(1.04);
+    }
+}
+
+/* Chữ trên màn hình */
+
+.ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 2.5%;
+
+    padding: max(6vh, 48px) 5% 80px;
+    overflow: auto;
+
+    text-align: center;
+    color: #e9fff2;
+
+    font-size: clamp(22px, 4vw, 36px);
+
+    text-shadow:
+        2px 0 #f0465a99,
+        -2px 0 #32c8ff99;
+}
+
+.ui h1 {
+    font-size: 1.5em;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+/* =========================================
+   5. INPUT VÀ BUTTON
+========================================= */
+
+input,
+button {
+    font: inherit;
+
+    border: 2px solid #e9fff2;
+    background: #000a;
+    color: inherit;
+
+    padding: 2px 12px;
+    border-radius: 4px;
+}
+
+input {
+    width: 8em;
+    text-align: center;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffd85a;
+}
+
+/* =========================================
+   6. THẺ KẾT QUẢ
+========================================= */
+
+.card {
+    width: min(88%, 620px);
+    padding: 4%;
+
+    border: 3px double;
+    border-radius: 8px;
+
+    text-shadow: none;
+    animation: boot .5s;
+}
+
+.good {
+    background: #fff1c9;
+    color: #6b2d12;
+}
+
+.bad {
+    background: #cfe0ee;
+    color: #1d3552;
+}
+
+.card button {
+    background: none;
+    border-color: currentColor;
+}
+
+/* =========================================
+   7. HIỆU ỨNG MÀN HÌNH
+========================================= */
+
+.fx {
+    pointer-events: none;
+
+    background:
+        linear-gradient(125deg, #ffffff22, #0000 35%),
+        repeating-linear-gradient(#0000 0 2px,
+            #0006 3px 4px);
+
+    box-shadow: inset 0 0 60px 18px #000d;
+    border-radius: inherit;
+}
+
+/* =========================================
+   8. NÚT ĐIỀU KHIỂN TIVI
+========================================= */
+
+.side {
+    width: 14%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5%;
+}
+
+.knob {
+    width: 100%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    padding: 0;
+
+    border: 3px solid #999;
+
+    background:
+        linear-gradient(#fff, #fff) 50% 8%/8% 30% no-repeat,
+        repeating-conic-gradient(#333 0 8deg,
+            #111 8deg 16deg);
+
+    box-shadow: 0 4px 6px #000a;
+    transition: transform .3s;
+}
+
+.speaker {
+    flex: 1;
+    width: 100%;
+    min-height: 40px;
+
+    border-radius: 8px;
+
+    background:
+        repeating-linear-gradient(#160a04 0 4px,
+            #b08a55 5px 7px);
+}
+
+.hint {
+    color: #d8e4df;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+/* Ẩn chi tiết tivi không cần thiết */
+
+.ant,
+.hint,
+.speaker,
+#power {
+    display: none;
+}
+
+/* Nút âm lượng */
+
+.side {
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+
+    width: auto;
+    z-index: 2;
+}
+
+#vol {
+    width: auto;
+    aspect-ratio: auto;
+
+    border-radius: 6px;
+    border: 1px solid #fff8;
+
+    background: #000a;
+    color: #fff;
+
+    font-size: 18px;
+    padding: 4px 12px;
+
+    transform: none !important;
+}
+
+/* =========================================
+   9. LỚP PHỦ CHUYỂN CẢNH
+========================================= */
+
+.transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    background: #000;
+    opacity: 0;
+
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+}
+
+.transition-overlay.black {
+    opacity: 1;
+}
+
+/* =========================================
+   10. MÀN HÌNH THIỆP
+========================================= */
+
+.new-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: none;
+
+    /* Bố cục thiệp và đồng hồ theo chiều dọc */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    padding: 25px 16px;
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+
+    opacity: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #000;
+
+    transition: opacity 1.5s ease;
+}
+
+/* =========================================
+   11. ẢNH NỀN THIỆP
+========================================= */
+
+.scene-background {
+    position: fixed;
+    inset: -20px;
+    z-index: 0;
+
+    background:
+        linear-gradient(#0004, #0006),
+        url("./nen-thiep.jpg") center / cover no-repeat;
+
+    filter: blur(3px);
+
+    animation: backgroundMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove {
+    from {
+        transform: scale(1.05);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+}
+
+/* =========================================
+   12. ÁNH SÁNG
+========================================= */
+
+.light-effect {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    background: radial-gradient(ellipse at center,
+            #ffe6b440,
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+.new-scene::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+
+    background: #0002;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   13. ẢNH THIỆP
+========================================= */
+
+.letter {
+    position: relative;
+    z-index: 3;
+
+    width: min(850px, 90vw);
+    max-height: 68vh;
+
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transform: translateY(35px) scale(.92);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.letter img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 68vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    box-shadow: 0 20px 60px #0006;
+    border-radius: 20px;
+}
+
+/* =========================================
+   14. HIỆU ỨNG XUẤT HIỆN THIỆP
+========================================= */
+
+.new-scene.show {
+    opacity: 1;
+}
+
+.new-scene.show .letter {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================================
+   15. PHẦN THỜI GIAN BÊN DƯỚI THIỆP
+========================================= */
+
+.time-section {
+    position: relative;
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    gap: 15px;
+
+    color: #fff;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 1.5s ease .5s,
+        transform 1.5s ease .5s;
+}
+
+.new-scene.show .time-section {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ngày giờ hiện tại */
+
+.current-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    opacity: .85;
+}
+
+#currentDate {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+#currentClock {
+    font-family: "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+/* Đồng hồ đếm ngược */
+
+.countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    padding: 13px 24px;
+
+    background: #0005;
+    backdrop-filter: blur(8px);
+
+    border: 1px solid #ffffff45;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 25px #0003;
+}
+
+.countdown-time {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+}
+
+.time-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 42px;
+}
+
+.time-item span {
+    font-size: 30px;
+    font-weight: bold;
+
+    font-family: "Times New Roman", serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-item small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.countdown-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 2px;
+    opacity: .8;
+}
+
+/* =========================================
+   16. PHÁO HOA
+========================================= */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   17. BONG BÓNG ẢNH
+========================================= */
+
+.floating-photos {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-photo {
+    position: absolute;
+    bottom: -160px;
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #ffffff12;
+    border: 1px solid #ffffffaa;
+
+    box-shadow:
+        inset 0 0 12px #ffffff55,
+        0 0 12px #ffffff35,
+        0 0 25px #a8eaff35;
+
+    animation:
+        floatUp var(--duration) linear forwards,
+        bubbleGlow 3s ease-in-out infinite alternate;
+}
+
+/* Ảnh bên trong bong bóng */
+
+.floating-photo img {
+    position: relative;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: .88;
+}
+
+/* Ánh sáng phản chiếu */
+
+.floating-photo::before {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    top: 9%;
+    left: 14%;
+
+    width: 34%;
+    height: 17%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg,
+            #ffffffdd,
+            #ffffff30);
+
+    filter: blur(2px);
+    transform: rotate(-35deg);
+
+    pointer-events: none;
+}
+
+/* Vòng ánh cầu vồng */
+
+.floating-photo::after {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg,
+            #ffffff35,
+            transparent 35%,
+            #b7a4ff25 65%,
+            #ffffff45);
+
+    border: 2px solid #ffffff35;
+
+    box-shadow:
+        inset -5px -5px 12px #a5dfff25,
+        inset 5px 5px 10px #ffffff30;
+
+    pointer-events: none;
+}
+
+/* Bay lên */
+
+@keyframes floatUp {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate3d(var(--drift), -55vh, 0) rotate(15deg);
+    }
+
+    100% {
+        transform: translate3d(calc(var(--drift) * -0.5), -115vh, 0) rotate(-15deg);
+        opacity: 0;
+    }
+}
+
+/* Ánh sáng bong bóng */
+
+@keyframes bubbleGlow {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.2);
+    }
+}
+
+/* =========================================
+   18. CÔNG THỨC TOÁN
+========================================= */
+
+.math-formula {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    margin: 20px 0;
+
+    font-family: "Times New Roman", serif;
+    font-size: 30px;
+}
+
+.integral {
+    font-size: 55px;
+    line-height: 1;
+}
+
+.integrand {
+    font-style: italic;
+}
+
+.limits {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    font-size: 15px;
+    margin-left: -2px;
+
+    gap: 14px;
+    height: 48px;
+}
+
+/* =========================================
+   19. ĐIỆN THOẠI
+========================================= */
+
+@media (max-width: 600px) {
+
+    .new-scene {
+        justify-content: flex-start;
+        gap: 15px;
+
+        padding-top: 25px;
+        padding-bottom: max(25px, env(safe-area-inset-bottom));
+    }
+
+    .letter {
+        width: 94vw;
+        max-height: 58vh;
+    }
+
+    .letter img {
+        max-width: 100%;
+        max-height: 58vh;
+    }
+
+    .time-section {
+        gap: 12px;
+    }
+
+    .time-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #currentDate {
+        font-size: 13px;
+    }
+
+    #currentClock {
+        font-size: 24px;
+    }
+
+    .countdown {
+        padding: 11px 17px;
+    }
+
+    .countdown-time {
+        gap: 13px;
+    }
+
+    .time-item {
+        min-width: 36px;
+    }
+
+    .time-item span {
+        font-size: 23px;
+    }
+
+    .time-item small {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #vol {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   20. MÀN HÌNH THẤP
+========================================= */
+
+@media (max-height: 650px) {
+
+    .new-scene {
+        justify-content: flex-start;
+        gap: 10px;
+        padding-top: 12px;
+    }
+
+    .letter {
+        max-height: 55vh;
+    }
+
+    .letter img {
+        max-height: 55vh;
+    }
+
+    .time-section {
+        gap: 8px;
+    }
+
+    #currentClock {
+        font-size: 22px;
+    }
+
+    .countdown {
+        padding: 8px 16px;
+    }
+
+    .time-item span {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   21. GIẢM CHUYỂN ĐỘNG
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.time-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.current-time {
+    position: fixed;
+    right: 18px;
+    bottom: 12px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+
+    font-family: 'VT323', monospace;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1;
+
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.current-time span {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.countdown {
+    order: 1;
+}
+
+/* Không hiển thị tiêu đề thời gian hiện tại */
+.current-time .time-label {
+    display: none;
+}
+
+.current-time {
+    display: none !important;
+}
+.countdown {
+    box-shadow:
+        0 0 12px rgba(255, 150, 190, 0.18),
+        0 0 25px rgba(255, 120, 170, 0.12);
+}
+.countdown-time .time-item span {
+    text-shadow: 0 0 8px rgba(255, 170, 200, 0.35);
+}
