@@ -469,13 +469,12 @@ input:focus-visible {
 /* =========================================
    13. ẢNH THIỆP
 ========================================= */
-
 .letter {
     position: relative;
     z-index: 3;
 
-    width: min(850px, 90vw);
-    max-height: 68vh;
+    width: min(1000px, 95vw);
+    max-height: 85vh;
 
     display: flex;
     flex-shrink: 0;
@@ -494,7 +493,7 @@ input:focus-visible {
     display: block;
 
     max-width: 100%;
-    max-height: 68vh;
+    max-height: 85vh;
 
     width: auto;
     height: auto;
@@ -991,11 +990,67 @@ input:focus-visible {
 .current-time {
     display: none !important;
 }
+
 .countdown {
     box-shadow:
         0 0 12px rgba(255, 150, 190, 0.18),
         0 0 25px rgba(255, 120, 170, 0.12);
 }
+
 .countdown-time .time-item span {
     text-shadow: 0 0 8px rgba(255, 170, 200, 0.35);
+}
+
+.silver-glitter {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+    opacity: 0.75;
+}
+
+.silver-glitter::before,
+.silver-glitter::after {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 2px),
+        radial-gradient(circle, rgba(220, 225, 235, 0.8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.7) 2px, transparent 3px),
+        radial-gradient(circle, rgba(190, 200, 215, 0.65) 1px, transparent 2px);
+
+    background-size: 120px 130px, 170px 160px, 230px 210px, 90px 100px;
+    background-position: 10px 20px, 50px 80px, 100px 40px, 30px 120px;
+
+    animation: glitter-float 25s linear infinite,
+        glitter-twinkle 3s ease-in-out infinite alternate;
+}
+
+.silver-glitter::after {
+    opacity: 0.45;
+    transform: scale(1.2);
+    animation-duration: 35s, 4s;
+    animation-direction: reverse, alternate;
+}
+
+@keyframes glitter-float {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        translate: 80px -120px;
+    }
+}
+
+@keyframes glitter-twinkle {
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 0.85;
+    }
 }
