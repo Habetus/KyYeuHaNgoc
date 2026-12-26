@@ -72,7 +72,7 @@ const photoList = [
     "bb1.jpg",
     "bb2.jpg",
     "bb3.jpg",
-    "bb4.jpe",
+    "bb4.jpg",
     "bb5.jpg",
     "bb6.jpg"
 ];
