@@ -719,7 +719,7 @@ setInterval(updateCurrentTime, 1000);
 // ĐỒNG HỒ ĐẾM NGƯỢC
 // =====================================
 
-const targetDate = new Date("2027-01-02T09:30:00+07:00").getTime();
+const targetDate = new Date("2027-01-02T10:30:00+07:00").getTime();
 
 let countdownInterval;
 
