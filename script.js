@@ -72,7 +72,7 @@ const photoList = [
     "bb1.jpg",
     "bb2.jpg",
     "bb3.jpg",
-    "bb4.jpg",
+    "bb4.jpe",
     "bb5.jpg",
     "bb6.jpg"
 ];
@@ -677,7 +677,7 @@ $("vol").onclick = e => {
 // MÀN HÌNH BAN ĐẦU
 // =====================================
 
-ui.innerHTML = "<h1>Chạm vào màn hình để bật tivi</h1>";
+ui.innerHTML = "<h1>hãy nhấn vào màn hình</h1>";
 
 sc.onclick = () => {
 
